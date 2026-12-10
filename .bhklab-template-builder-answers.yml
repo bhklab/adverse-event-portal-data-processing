@@ -7,8 +7,8 @@ author_full_name: Matthew Boccalon
 github_username: mattbocc
 has_additional_authors: true
 project_description: This project curates data to seed the Adverse Event Portal. Namely,
-    it pulls data from AnnotationDB and CTCAE extract adverse events and binarize
-    labels across drugs.
+    it pulls data from AnnotationDB and CTCAE adverse events to binarize
+    DailyMed adverse event labels across drugs.
 project_name: Adverse Event Portal Data Processing
 project_slug: adverse-event-portal-data-processing
 publish_to_github: true
