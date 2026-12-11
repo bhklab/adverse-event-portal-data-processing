@@ -1,0 +1,37 @@
+name: "Adverse Event Platform Data Processing"
+description: "This pipeline is built to produce several different outputs to "
+
+paths:
+  raw_dir: "data/rawdata"
+  proc_dir: "data/procdata"
+  results_dir: "data/results"
+
+dataset:
+  id: "adverse_events_dataset"
+  version: "1.0.0"
+
+# Curated dataset objects used to populate membership flags and source IDs
+sub_annotations:
+  ctcae:
+    url: "https://dctd.cancer.gov/research/ctep-trials/trial-development/ctcae-v6.0.xlsx"
+
+annotationdb:
+  base_url: "https://annotationdb.bhklab.ca"
+  compound_all_path: "/compound/all"
+  compound_many_path: "/compound/many"
+  fetch:
+    batch_size: 100
+    workers: 6
+    query_delay_seconds: 0.1
+    label: true
+
+api_keys:
+  api_key_file: ".env"
+  annotationdb_key: "ANNOTATIONDB_KEY"
+  anthropic_key: "ANTHROPIC_API_KEY"
+
+# Claude settings for the timeline extraction step
+timeline:
+  model: "claude-opus-5-5"
+  effort: "high"
+  workers: 4
