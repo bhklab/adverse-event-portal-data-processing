@@ -13,28 +13,20 @@ platforms = ["osx-arm64", "linux-64", "win-64", "osx-64"]
 quality = { features = ["quality"], solve-group = "default" }
 docs = { features = ["docs"], solve-group = "default" }
 
-[activation]
-# convenient variables which can be used in scripts
-env.CONFIG = "${PIXI_PROJECT_ROOT}/config"
-env.METADATA = "${PIXI_PROJECT_ROOT}/metadata"
-env.LOGS = "${PIXI_PROJECT_ROOT}/logs"
-env.RAWDATA = "${PIXI_PROJECT_ROOT}/data/rawdata"
-env.PROCDATA = "${PIXI_PROJECT_ROOT}/data/procdata"
-env.RESULTS = "${PIXI_PROJECT_ROOT}/data/results"
-env.SCRIPTS = "${PIXI_PROJECT_ROOT}/workflow/scripts"
 
 [dependencies]
-python = ">=3.12"
-ipython = "*"
-ipykernel = "*"
-jupyterlab = "*"
-pip = "*"
+python = ">=3.13"
+snakemake = ">=9.24.0,<10"
+openpyxl = ">=3.1.5,<4"
+anthropic = ">=2.20.0,<3"
+pandas = ">=3.1.2,<4"
+requests = ">=2.34.2,<3"
 
 [pypi-dependencies]
 damply = ">=0.10.0, <0.11"
 
 [tasks]
-example_script = {cmd="python $SCRIPTS/example_script.py", description="Run an example script"}
+pipeline = {cmd = "snakemake -c 2", description="Execute workflow for create adverse event dataset"}
 
 ############################################## QUALITY ###############################################
 # Quality includes linting, type checking, and formatting

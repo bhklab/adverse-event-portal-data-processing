@@ -377,8 +377,6 @@ site/
 # 8. PROJECT-SPECIFIC ENTRIES
 #############################################################################
 
-# Add your project-specific entries here
-# For example:
-# models/
-# sandbox/
-# etc.
+.snakemake/
+.vscode/
+
